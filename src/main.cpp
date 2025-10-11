@@ -1,34 +1,34 @@
-// #include <Arduino.h>
-// void setup()
-// {
-//   delay(3000);
-// }
-// void loop() {}
 #include <Arduino.h>
-const int pins[] = {PA3, PA2, PA10, PB3, PB5, PB4, PB10, PA8, PA9, PC7, PB6, PA7, PA6, PA5, PB9, PB8, PC10, PC12, PA13, PA14, PA15, PB7, PC13, PC14, PC15, PH0, PH1, PC2, PC3, PC11, PD2, PC9, PC8, PC6, PC5, PA12, PA11, PB12, PB11, PB2, PB1, PB15, PB14, PB13, PC4, PA0, PA1, PA4, PB0, PC1, PC0};
-const int numPins = sizeof(pins) / sizeof(pins[0]);
 void setup()
 {
-  // Serial.begin(115200);
-  // delay(3000);
-  for (int i = 0; i < numPins; i++)
-  {
-    pinMode(pins[i], OUTPUT);
-  }
+  delay(3000);
 }
-void loop()
-{
-  for (int i = 0; i < numPins; i++)
-  {
-    digitalWrite(pins[i], HIGH);
-  }
-  delay(1000);
-  for (int i = 0; i < numPins; i++)
-  {
-    digitalWrite(pins[i], LOW);
-  }
-  delay(1000);
-}
+void loop() {}
+// #include <Arduino.h>
+// const int pins[] = {PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA9, PA10, PA13, PA14, PB1};
+// const int numPins = sizeof(pins) / sizeof(pins[0]);
+// void setup()
+// {
+//   // Serial.begin(115200);
+//   // delay(3000);
+//   for (int i = 0; i < numPins; i++)
+//   {
+//     pinMode(pins[i], OUTPUT);
+//   }
+// }
+// void loop()
+// {
+//   for (int i = 0; i < numPins; i++)
+//   {
+//     digitalWrite(pins[i], HIGH);
+//   }
+//   delay(1000);
+//   for (int i = 0; i < numPins; i++)
+//   {
+//     digitalWrite(pins[i], LOW);
+//   }
+//   delay(1000);
+// }
 // #include <Arduino.h>
 // #include <Adafruit_NeoPixel.h>
 // #define LED_PIN PA1
