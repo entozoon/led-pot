@@ -8,7 +8,7 @@
     },
     "mcu": "stm32l052r8t6",
     "product_line": "STM32L052xx",
-    "variant": "STM32L0xx/L011F3-4U_L021F4U"
+    "variant": "STM32L0xx/L011F34U"
   },
   "debug": {
     "default_tools": ["stlink"],

@@ -1,34 +1,80 @@
-#include <Arduino.h>
-void setup()
-{
-  delay(3000);
-}
-void loop() {}
 // #include <Arduino.h>
-// const int pins[] = {PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA9, PA10, PA13, PA14, PB1};
-// const int numPins = sizeof(pins) / sizeof(pins[0]);
 // void setup()
 // {
-//   // Serial.begin(115200);
-//   // delay(3000);
-//   for (int i = 0; i < numPins; i++)
-//   {
-//     pinMode(pins[i], OUTPUT);
-//   }
+//   delay(3000);
 // }
-// void loop()
-// {
-//   for (int i = 0; i < numPins; i++)
-//   {
-//     digitalWrite(pins[i], HIGH);
-//   }
-//   delay(1000);
-//   for (int i = 0; i < numPins; i++)
-//   {
-//     digitalWrite(pins[i], LOW);
-//   }
-//   delay(1000);
-// }
+// void loop() {}
+// #include <Arduino.h>
+#include "stm32l0xx_hal.h"
+
+#define ITCH_GPIO_Port GPIOA
+#define ITCH_Pin GPIO_PIN_9 // instead of 0x0200U
+
+void Error_Handler(void)
+{
+  /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
+  __disable_irq();
+  while (1)
+  {
+  }
+  /* USER CODE END Error_Handler_Debug */
+}
+void SystemClock_Config(void)
+{
+  RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+  RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+
+  /** Configure the main internal regulator output voltage
+   */
+  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+
+  /** Initializes the RCC Oscillators according to the specified parameters
+   * in the RCC_OscInitTypeDef structure.
+   */
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_MSI;
+  RCC_OscInitStruct.MSIState = RCC_MSI_ON;
+  RCC_OscInitStruct.MSICalibrationValue = 0;
+  RCC_OscInitStruct.MSIClockRange = RCC_MSIRANGE_5;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /** Initializes the CPU, AHB and APB buses clocks
+   */
+  RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_MSI;
+  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV1;
+  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
+
+  if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+int main(void)
+{
+  HAL_Init();
+  SystemClock_Config();
+  __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  GPIO_InitStruct.Pin = ITCH_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(ITCH_GPIO_Port, &GPIO_InitStruct);
+
+  while (1)
+  {
+    HAL_GPIO_TogglePin(ITCH_GPIO_Port, ITCH_Pin);
+    HAL_Delay(1000);
+  }
+}
+
 // #include <Arduino.h>
 // #include <Adafruit_NeoPixel.h>
 // #define LED_PIN PA1
