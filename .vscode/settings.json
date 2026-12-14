@@ -19,5 +19,6 @@
     "vector": "cpp",
     "string_view": "cpp",
     "initializer_list": "cpp"
-  }
+  },
+  "cmake.sourceDirectory": "/Users/m/www/led-pot/variants/STM32L0xx/L011F34U"
 }
